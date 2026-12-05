@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rave Directory | Tagaytay City</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #e8e9df;
+    color: #414943;
+}
+
+nav {
+    width: 100%;
+    background: #263d32;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: #f1f2e8;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.menu-links {
+    display: flex;
+    gap: 15px;
+}
+
+.menu-links a {
+    color: #263d32;
+    background: #f1f2e8;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-size: 14px;
+}
+
+.menu-links a:hover {
+    background: #a9c49a;
+}
+
+.menu-toggle {
+    display: none;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.hero {
+    width: 100%;
+    height: 550px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #263d32;
+}
+
+.bg-video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    inset: 0;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(15,35,25,.35);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+}
+
+.main-title {
+    font-size: clamp(42px, 8vw, 85px);
+    letter-spacing: 7px;
+    color: rgba(255,255,255,.65);
+    -webkit-text-stroke: 1px rgba(255,255,255,.2);
+}
+
+.city-name {
+    font-size: 27px;
+    letter-spacing: 8px;
+    color: white;
+    margin-top: 10px;
+}
+
+.tagline {
+    font-size: 18px;
+    color: white;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+/* CONTINUE BELOW VIDEO */
+
+.continue-area {
+    background: #e8e9df;
+    padding: 28px 20px;
+    text-align: center;
+}
+
+.continue-btn {
+    display: inline-block;
+    padding: 14px 45px;
+    background: #314f3d;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+
+.continue-btn:hover {
+    background: #78966e;
+}
+
+#mainContent {
+    display: none;
+}
+
+#mainContent.show {
+    display: block;
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    color: #263d32;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    text-align: center;
+    margin-bottom: 45px;
+    color: #68746a;
+    line-height: 1.7;
+}
+
+.homestay-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.homestay-card {
+    background: #f7f7f0;
+    border-radius: 25px;
+    padding: 18px;
+    box-shadow: 0 5px 18px rgba(35,55,42,.15);
+    display: flex;
+    flex-direction: column;
+    transition: transform .3s;
+}
+
+.homestay-card:hover {
+    transform: translateY(-5px);
+}
+
+.homestay-image {
+    width: 100%;
+    height: 250px;
+    background: #263d32;
+    padding: 10px;
+    border-radius: 35px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.homestay-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 27px;
+    display: block;
+}
+
+.homestay-card h3 {
+    color: #263d32;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.location {
+    color: #71836f;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.short-description {
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 18px;
+    flex-grow: 1;
+}
+
+.price {
+    background: #314f3d;
+    color: white;
+    padding: 14px;
+    border-radius: 14px;
+    margin-top: 10px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.price strong {
+    font-size: 17px;
+}
+
+.price p {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.card-buttons {
+    margin-top: 18px;
+}
+
+.card-buttons button {
+    width: 100%;
+    border: none;
+    padding: 13px;
+    border-radius: 25px;
+    background: #314f3d;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.card-buttons button:hover {
+    background: #78966e;
+}
+
+/* BOOKING FORM */
+
+.booking-section {
+    display: none;
+    background: #f7f7f0;
+    max-width: 750px;
+    margin: 40px auto 0;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 5px 20px rgba(35,55,42,.16);
+    scroll-margin-top: 100px;
+}
+
+.booking-section.show {
+    display: block;
+}
+
+.booking-title {
+    color: #263d32;
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.booking-subtitle {
+    text-align: center;
+    color: #71836f;
+    margin-bottom: 25px;
+}
+
+.booking-section h4 {
+    color: #263d32;
+    margin: 22px 0 12px;
+    border-bottom: 1px solid #d3dbcd;
+    padding-bottom: 8px;
+}
+
+.property-info {
+    background: #e8ecdf;
+    padding: 18px;
+    border-radius: 15px;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.property-info p {
+    margin-bottom: 5px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #354b3b;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #c7d0c1;
+    border-radius: 10px;
+    background: white;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.night-counter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 18px 0;
+}
+
+.night-counter button {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: #314f3d;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.night-number {
+    font-size: 27px;
+    font-weight: bold;
+    color: #263d32;
+    min-width: 35px;
+    text-align: center;
+}
+
+.booking-summary {
+    background: #e8ecdf;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.booking-summary p {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.booking-summary .total {
+    border-top: 1px solid #bdc9b9;
+    padding-top: 15px;
+    font-size: 19px;
+    font-weight: bold;
+    color: #263d32;
+}
+
+.booking-note {
+    font-size: 12px;
+    color: #68746a;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+.submit-booking {
+    width: 100%;
+    padding: 15px;
+    background: #314f3d;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.submit-booking:hover {
+    background: #78966e;
+}
+
+.close-booking {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    color: #526153;
+    border: 1px solid #b8c3b4;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#about {
+    background: #d6ddcf;
+    text-align: center;
+}
+
+.about-content {
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+#contacts {
+    text-align: center;
+}
+
+.contact-info {
+    margin-top: 25px;
+    line-height: 2.3;
+    font-size: 16px;
+}
+
+.contact-info strong {
+    color: #263d32;
+}
+
+footer {
+    background: #263d32;
+    color: #f1f2e8;
+    text-align: center;
+    padding: 22px;
+    font-size: 13px;
+}
+
+@media (max-width: 1000px) {
+    .homestay-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    nav {
+        padding: 15px 6%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .menu-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #263d32;
+        flex-direction: column;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .menu-links.show {
+        display: flex;
+    }
+
+    .hero {
+        height: 400px;
+    }
+
+    .main-title {
+        letter-spacing: 3px;
+    }
+
+    .city-name {
+        font-size: 19px;
+        letter-spacing: 5px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    .homestay-container {
+        grid-template-columns: 1fr;
+    }
+
+    .homestay-image {
+        height: 260px;
+    }
+
+    .booking-section {
+        padding: 22px 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <div class="logo">RAVE DIRECTORY</div>
+
+    <div class="menu-links" id="mobileLinks">
+        <a href="#home" onclick="goHome()">Home</a>
+        <a href="#homestays" onclick="showSection('homestays')">Homestays</a>
+        <a href="#about" onclick="showSection('about')">About</a>
+        <a href="#contacts" onclick="showSection('contacts')">Contacts</a>
+    </div>
+</nav>
+
+<!-- HOME VIDEO -->
+
+<div class="hero" id="home">
+    <video class="bg-video" autoplay muted loop playsinline>
+        <source src="./tagaytay.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-content">
+        <h1 class="main-title">RAVE DIRECTORY</h1>
+        <h2 class="city-name">TAGAYTAY CITY</h2>
+        <p class="tagline">Find where you are comfortable</p>
+    </div>
+</div>
+
+<!-- CONTINUE BUTTON BELOW VIDEO -->
+
+<div class="continue-area">
+    <button class="continue-btn" onclick="showDirectory()">
+        CONTINUE
+    </button>
+</div>
+
+<!-- REST OF WEBSITE -->
+
+<div id="mainContent">
+
+<section id="homestays">
+    <h2 class="section-title">OUR HOMESTAYS</h2>
+
+    <p class="section-description">
+        Discover comfortable places to stay and enjoy your visit to Tagaytay.
+        Compare our homestay options and find a place for your next getaway.
+    </p>
+
+    <div class="homestay-container">
+
+        <div class="homestay-card">
+            <div class="homestay-image">
+                <img src="images/Alta.jpg" alt="Alta Staycation">
+            </div>
+
+            <h3>Alta Staycation</h3>
+            <p class="location">Prime Residences, Tagaytay City</p>
+
+            <p class="short-description">
+                A cozy and fully furnished one-bedroom staycation with
+                comfortable sleeping arrangements and convenient access
+                to Tagaytay attractions.
+            </p>
+
+            <div class="price">
+                <strong>₱2,000 / Night</strong>
+                <p>Weekday · 2 guests</p>
+                <hr style="margin:9px 0; border-color:rgba(255,255,255,.3);">
+                <strong>₱2,200 / Night</strong>
+                <p>Weekend · 2 guests</p>
+            </div>
+
+            <div class="card-buttons">
+                <button onclick="openBooking('alta')">CHECK-IN</button>
+            </div>
+        </div>
+
+        <div class="homestay-card">
+            <div class="homestay-image">
+                <img src="images/Cozycove.jpg" alt="Cozy Cave Hiraya Staycation">
+            </div>
+
+            <h3>Cozy Cove Hiraya Staycation</h3>
+            <p class="location">Tagaytay / Amadeo Area</p>
+
+            <p class="short-description">
+                A spacious group accommodation with multiple bedrooms,
+                entertainment options, and kitchen facilities.
+                Suitable for family gatherings and barkada trips.
+            </p>
+
+            <div class="price">
+                <strong>Rates on Inquiry</strong>
+                <p>Ask the host for current weekday and weekend prices</p>
+                <hr style="margin:9px 0; border-color:rgba(255,255,255,.3);">
+                <strong>3 Bedrooms</strong>
+                <p>Multiple sleeping spaces</p>
+            </div>
+
+            <div class="card-buttons">
+                <button onclick="openBooking('cozy')">CHECK-IN</button>
+            </div>
+        </div>
+
+        <div class="homestay-card">
+            <div class="homestay-image">
+                <img src="images/HillValley.jpg" alt="Hill Valley Place">
+            </div>
+
+            <h3>Hill Valley Place</h3>
+            <p class="location">SMDC Wind Residences, Tagaytay City</p>
+
+            <p class="short-description">
+                A freshly furnished condo staycation with a balcony,
+                swimming pool access, unlimited Wi-Fi, and Netflix.
+                Conveniently located near popular attractions.
+            </p>
+
+            <div class="price">
+                <strong>3D2N PROMO</strong>
+                <p>Up to 30% OFF advertised promotion</p>
+                <hr style="margin:9px 0; border-color:rgba(255,255,255,.3);">
+                <strong>Ask Host for Current Rates</strong>
+                <p>Prices depend on booking dates and offers</p>
+            </div>
+
+            <div class="card-buttons">
+                <button onclick="openBooking('hill')">CHECK-IN</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BOOKING FORM -->
+
+    <div class="booking-section" id="bookingForm">
+
+        <h2 class="booking-title">BOOK YOUR STAY</h2>
+        <p class="booking-subtitle" id="selectedProperty"></p>
+
+        <h4>PROPERTY DETAILS</h4>
+        <div class="property-info" id="propertyInfo"></div>
+
+        <form id="bookingDetails" onsubmit="submitBooking(event)">
+
+            <h4>YOUR STAY</h4>
+
+            <div class="form-group">
+                <label for="checkinDate">Check-in Date</label>
+                <input type="date" id="checkinDate" required>
+            </div>
+
+            <div class="form-group">
+                <label>Number of Nights</label>
+                <div class="night-counter">
+                    <button type="button" onclick="changeNights(-1)">−</button>
+                    <span class="night-number" id="nightCount">1</span>
+                    <button type="button" onclick="changeNights(1)">+</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="guestCount">Number of Guests</label>
+                <input type="number" id="guestCount" min="1" value="1" required>
+            </div>
+
+            <div class="form-group" id="rateChoiceGroup">
+                <label for="rateChoice">Rate Type</label>
+                <select id="rateChoice" onchange="updateTotal()">
+                    <option value="weekday">Weekday - ₱2,000</option>
+                    <option value="weekend">Weekend - ₱2,200</option>
+                </select>
+            </div>
+
+            <div class="booking-summary">
+                <p>
+                    <span>Price per night:</span>
+                    <strong id="pricePerNight">₱2,000</strong>
+                </p>
+
+                <p>
+                    <span>Number of nights:</span>
+                    <strong id="summaryNights">1</strong>
+                </p>
+
+                <p class="total">
+                    <span>Total Amount:</span>
+                    <strong id="totalAmount">₱2,000</strong>
+                </p>
+
+                <p class="booking-note" id="priceNotice">
+                    Estimated total. Final price is subject to host confirmation.
+                </p>
+            </div>
+
+            <h4>YOUR CONTACT INFORMATION</h4>
+
+            <div class="form-group">
+                <label for="customerName">Full Name</label>
+                <input type="text" id="customerName"
+                       placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="customerEmail">Email Address</label>
+                <input type="email" id="customerEmail"
+                       placeholder="Enter your email address" required>
+            </div>
+
+            <div class="form-group">
+                <label for="customerPhone">Contact Number</label>
+                <input type="tel" id="customerPhone"
+                       placeholder="Enter your contact number" required>
+            </div>
+
+            <div class="form-group">
+                <label for="customerMessage">Additional Requests (Optional)</label>
+                <textarea id="customerMessage" rows="3"
+                    placeholder="Write your questions or requests"></textarea>
+            </div>
+
+            <button type="submit" class="submit-booking">
+                SUBMIT BOOKING INQUIRY
+            </button>
+
+            <p class="booking-note">
+                Your inquiry will be prepared through your email application.
+                Your reservation is not confirmed until the property host responds.
+            </p>
+
+            <button type="button" class="close-booking" onclick="closeBooking()">
+                CLOSE FORM
+            </button>
+
+        </form>
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="section-title">ABOUT US</h2>
+
+    <div class="about-content">
+        <p>
+            Rave Directory is a homestay directory created to help travelers
+            discover comfortable accommodations in Tagaytay City.
+            Our goal is to make finding a place to stay easier by presenting
+            different homestay options and their available information in one place.
+        </p>
+
+        <p>
+            Whether you are planning a family vacation, a trip with friends,
+            or a simple weekend getaway, Rave Directory helps you find a
+            place where you can feel comfortable during your stay.
+        </p>
+    </div>
+</section>
+
+<section id="contacts">
+    <h2 class="section-title">CONTACTS</h2>
+
+    <p class="section-description">
+        For inquiries and further information, you may contact us through:
+    </p>
+
+    <div class="contact-info">
+        <p><strong>Email:</strong> ravedirectorytagaytay@gmail.com</p>
+        <p><strong>Contact No.:</strong> 09701638440</p>
+    </div>
+</section>
+
+<footer>
+    <p>© RAVE DIRECTORY. All rights reserved.</p>
+</footer>
+
+</div>
+
+<script>
+let selectedPropertyName = "";
+let weekdayRate = null;
+let weekendRate = null;
+let nights = 1;
+
+const properties = {
+    alta: {
+        name: "Alta Staycation",
+        weekday: 2000,
+        weekend: 2200,
+        details: [
+            ["Accommodation", "1-bedroom fully furnished unit"],
+            ["Location", "Prime Residences, Tagaytay City"],
+            ["Guest Capacity", "Up to 6 guests"],
+            ["Weekday Rate", "₱2,000 per night for 2 guests"],
+            ["Weekend Rate", "₱2,200 per night for 2 guests"],
+            ["Additional Guest", "₱350 per additional guest"],
+            ["Children", "5 years old and below stay free"],
+            ["Bedroom", "Queen bed, sofa bed, and extra mattress"],
+            ["Amenities", "Air conditioning, balcony, Smart TV, Netflix, and mini karaoke"],
+            ["Kitchen", "Refrigerator, rice cooker, electric kettle, and cooking utensils"],
+            ["Other Inclusions", "Pool and roof deck access"],
+            ["Nearby Places", "Fora Mall, Sky Ranch, Starbucks Hiraya, and Picnic Grove"]
+        ]
+    },
+
+    cozy: {
+        name: "Cozy Cove Hiraya Staycation",
+        weekday: null,
+        weekend: null,
+        details: [
+            ["Accommodation", "Private group staycation"],
+            ["Bedrooms", "3 fully air-conditioned rooms"],
+            ["Sleeping Arrangements", "4 pullout beds"],
+            ["Bathrooms", "2 bathrooms with shower heaters"],
+            ["Entertainment", "55-inch TV with Netflix, videoke, darts, and board games"],
+            ["Connectivity", "Free Wi-Fi"],
+            ["Kitchen", "Refrigerator, microwave, electric kettle, gas range, rice cooker, and complete cooking utensils"],
+            ["Outdoor Area", "Large balcony with grill"],
+            ["Parking", "Space for up to 4 cars"],
+            ["Check-in", "3:00 PM"],
+            ["Check-out", "12:00 NN"],
+            ["Nearby Places", "Starbucks Hiraya, Mahogany Market, Robinsons Tagaytay, Ayala Malls Serin, and Sky Ranch"],
+            ["Weekday Rate", "Contact host for current rates"],
+            ["Weekend Rate", "Contact host for current rates"]
+        ]
+    },
+
+    hill: {
+        name: "Hill Valley Place",
+        weekday: null,
+        weekend: null,
+        details: [
+            ["Accommodation", "Freshly furnished 28 sqm condo unit"],
+            ["Location", "SMDC Wind Residences, Tagaytay City"],
+            ["Features", "Private balcony"],
+            ["Swimming Pool", "Pool access available"],
+            ["Internet", "Postpaid unlimited Wi-Fi"],
+            ["Entertainment", "Unlimited Netflix"],
+            ["Nearby Places", "Sky Ranch, Starbucks Hiraya, Viking's, restaurants, shops, and supermarkets"],
+            ["Promotion", "Advertised 3D2N promotion with up to 30% off"],
+            ["Weekday Rate", "Contact host for current rates"],
+            ["Weekend Rate", "Contact host for current rates"],
+            ["Booking", "Contact the property host to confirm availability and final price"]
+        ]
+    }
+};
+
+function showDirectory() {
+    document.getElementById("mainContent").classList.add("show");
+    closeMenu();
+
+    document.getElementById("homestays").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function showSection(sectionId) {
+    document.getElementById("mainContent").classList.add("show");
+    closeMenu();
+
+    setTimeout(function() {
+        document.getElementById(sectionId).scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }, 50);
+}
+
+function goHome() {
+    closeMenu();
+    document.getElementById("mainContent").classList.remove("show");
+    document.getElementById("bookingForm").classList.remove("show");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+function toggleMenu() {
+    document.getElementById("mobileLinks").classList.toggle("show");
+}
+
+function closeMenu() {
+    document.getElementById("mobileLinks").classList.remove("show");
+}
+
+function openBooking(propertyKey) {
+    const property = properties[propertyKey];
+
+    selectedPropertyName = property.name;
+    weekdayRate = property.weekday;
+    weekendRate = property.weekend;
+    nights = 1;
+
+    document.getElementById("selectedProperty").textContent =
+        "Booking inquiry for " + property.name;
+
+    document.getElementById("propertyInfo").innerHTML =
+        property.details.map(item =>
+            "<p><strong>" + item[0] + ":</strong> " + item[1] + "</p>"
+        ).join("");
+
+    document.getElementById("nightCount").textContent = nights;
+    document.getElementById("summaryNights").textContent = nights;
+    document.getElementById("guestCount").value = 1;
+
+    const rateGroup = document.getElementById("rateChoiceGroup");
+    const priceNotice = document.getElementById("priceNotice");
+
+    if (weekdayRate === null) {
+        rateGroup.style.display = "none";
+
+        document.getElementById("pricePerNight").textContent =
+            "To be confirmed";
+
+        document.getElementById("totalAmount").textContent =
+            "To be confirmed";
+
+        priceNotice.textContent =
+            "Current rates are not published. The host must confirm the price before a total can be calculated.";
+    } else {
+        rateGroup.style.display = "block";
+        document.getElementById("rateChoice").value = "weekday";
+        updateTotal();
+
+        priceNotice.textContent =
+            "Estimated total based on the selected rate. Final price is subject to host confirmation.";
+    }
+
+    document.getElementById("bookingForm").classList.add("show");
+
+    document.getElementById("bookingForm").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function changeNights(amount) {
+    nights += amount;
+
+    if (nights < 1) {
+        nights = 1;
+    }
+
+    document.getElementById("nightCount").textContent = nights;
+    document.getElementById("summaryNights").textContent = nights;
+
+    updateTotal();
+}
+
+function updateTotal() {
+    if (weekdayRate === null || weekendRate === null) {
+        return;
+    }
+
+    const rateType = document.getElementById("rateChoice").value;
+    const selectedRate = rateType === "weekend"
+        ? weekendRate
+        : weekdayRate;
+
+    const total = selectedRate * nights;
+
+    document.getElementById("pricePerNight").textContent =
+        "₱" + selectedRate.toLocaleString("en-PH");
+
+    document.getElementById("totalAmount").textContent =
+        "₱" + total.toLocaleString("en-PH");
+}
+
+function closeBooking() {
+    document.getElementById("bookingForm").classList.remove("show");
+}
+
+function submitBooking(event) {
+    event.preventDefault();
+
+    const checkin = document.getElementById("checkinDate").value;
+    const guests = Number(document.getElementById("guestCount").value);
+    const name = document.getElementById("customerName").value;
+    const email = document.getElementById("customerEmail").value;
+    const phone = document.getElementById("customerPhone").value;
+    const message = document.getElementById("customerMessage").value;
+
+    if (guests < 1) {
+        alert("Please enter at least one guest.");
+        return;
+    }
+
+    if (selectedPropertyName === "Alta Staycation" && guests > 6) {
+        alert("Alta Staycation has a maximum capacity of 6 guests.");
+        return;
+    }
+
+    let totalText = "To be confirmed by the host";
+
+    if (weekdayRate !== null) {
+        const rateType = document.getElementById("rateChoice").value;
+        const rate = rateType === "weekend" ? weekendRate : weekdayRate;
+        totalText = "₱" + (rate * nights).toLocaleString("en-PH");
+    }
+
+    const subject = encodeURIComponent(
+        "Booking Inquiry - " + selectedPropertyName
+    );
+
+    const body = encodeURIComponent(
+        "RAVE DIRECTORY BOOKING INQUIRY\n\n" +
+        "Property: " + selectedPropertyName + "\n" +
+        "Check-in Date: " + checkin + "\n" +
+        "Number of Nights: " + nights + "\n" +
+        "Number of Guests: " + guests + "\n" +
+        "Estimated Total: " + totalText + "\n\n" +
+        "GUEST CONTACT INFORMATION\n" +
+        "Full Name: " + name + "\n" +
+        "Email: " + email + "\n" +
+        "Contact Number: " + phone + "\n" +
+        "Additional Requests: " + message + "\n\n" +
+        "Please confirm availability and final pricing."
+    );
+
+    window.location.href =
+        "mailto:ravedirectorytagaytay@gmail.com?subject=" +
+        subject + "&body=" + body;
+}
+</script>
+
+</body>
+</html>
